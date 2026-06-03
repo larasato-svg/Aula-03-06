@@ -1,0 +1,411 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #020b2e;
+}
+
+:root{
+
+    /* CORES */
+
+    --cor-fundo: #020b2e;
+    --cor-branco: #ffffff;
+
+    --cor-primaria: #6dff6d;
+    --cor-secundaria: #38d938;
+
+    --cor-card: rgba(109, 255, 109, 0.15);
+
+    --cor-borda: rgba(109, 255, 109, 0.5);
+
+    /* FONTES */
+
+    --fonte-texto: 'Inter', sans-serif;
+    --fonte-titulo: 'Orbitron', sans-serif;
+
+    /* ESPAÇAMENTOS */
+
+    --padding-banner: 60px;
+    --gap-padrao: 30px;
+    --radius-card: 15px;
+
+    /* SOMBRAS */
+
+    --sombra-card:
+        0 0 20px rgba(109, 255, 109, 0.25);
+
+}
+
+.banner{
+    width: 100%;
+    min-height: 100vh;
+    background-image: url("img/Banner2-hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: var(--padding-banner);
+    color: var(--cor-branco);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Escondido por padrão no Desktop */
+.header-mobile {
+    display: none;
+}
+
+.banner h1 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.banner .subtitulo {
+    font-family: var(--fonte-texto);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.banner p{
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.2rem);
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.btn-oscorp{
+
+    display:inline-block;
+
+    padding:16px 35px;
+
+    background: linear-gradient(
+        90deg,
+        #3ee63e,
+        #8dff8d
+    );
+
+    color:#001500;
+
+    font-weight:700;
+
+    text-decoration:none;
+
+    border-radius:12px;
+
+    transition:all .35s ease;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+.btn-oscorp:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+        0 0 10px #6dff6d,
+        0 0 25px #6dff6d,
+        0 0 50px #6dff6d,
+        0 0 80px rgba(109,255,109,.5);
+
+}
+
+.logo-container {
+    margin-top: 50px;
+}
+
+.logo{
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.2rem, 1.8vw, 1.8rem);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0.9;
+}
+
+.banner-topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    flex: 1;
+}
+
+.banner-texto{
+    flex: 1.2;
+}
+
+
+
+.banner-imagem{
+    flex: 0.8;
+    display: flex;
+    justify-content: center;
+}
+
+.banner-imagem img{
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* CARDS CONFIGURAÇÃO DESKTOP */
+.cards{
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: var(--gap-padrao);
+    width: 100%;
+}
+
+.card{
+
+    width:300px;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:var(--radius-card);
+
+    background:rgba(109,255,109,.12);
+
+    border:1px solid rgba(109,255,109,.35);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(109,255,109,.15);
+
+    transition:.35s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 0 20px rgba(109,255,109,.3),
+        0 0 40px rgba(109,255,109,.2);
+
+    border-color:#6dff6d;
+}
+
+.card img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-family: var(--fonte-texto);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+
+/* ==========================================================================
+   TABLET INTERFACE (Max-width: 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    :root {
+        --padding-banner: 40px;
+    }
+
+    .banner{
+    background-image: url("img/Banner-Tablet-hero.png");
+}
+
+    /* Transforma o topo do banner em coluna */
+    .banner-topo {
+        flex-direction: column-reverse; /* Imagem fica no meio ou topo se preferir */
+        text-align: left;
+        gap: 40px;
+    }
+
+    .banner-imagem {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .banner-imagem img {
+        max-width: 400px; /* Reduz o prédio para caber no tablet */
+    }
+
+    /* MODIFICADO: Cards lado a lado no Tablet */
+    .cards {
+        flex-direction: row;        /* Mantém os cards na horizontal */
+        justify-content: center;    /* Centraliza os cards na tela */
+        gap: 20px;                  /* Espaçamento entre eles */
+        margin-top: 50px;
+        width: 100%;
+    }
+
+    /* MODIFICADO: Estilo do card quadrado para o Tablet */
+    .card {
+        flex: 1;                    /* Faz os 3 cards dividirem o espaço igualmente */
+        max-width: 320px;           /* Limita a largura máxima de cada um */
+        flex-direction: column;     /* Ícone em cima, texto embaixo */
+        align-items: flex-start;    /* Alinha o conteúdo à esquerda */
+        text-align: left;
+        padding: 110px 20px;
+    }
+
+    .card-info {
+        margin-left: 0;
+        margin-top: 15px;           /* Espaço entre o ícone e o título */
+    }
+}
+
+/* ==========================================================================
+   CELULAR INTERFACE (Max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    :root {
+        /* Aumentamos levemente o recuo interno geral para afastar o texto das bordas */
+        --padding-banner: 15px;
+    }
+
+    .banner {
+        background-image: url("img/Banner2-Celular-hero.png");
+        /* Garante que o fundo não vai achatar nem cortar o cérebro artificial de forma estranha */
+        background-size: cover;
+        background-position: top center;
+    }
+
+    /* ==========================================
+       HEADER (Topo do Celular)
+       ========================================== */
+    .header-mobile {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 45px; /* Mais espaço antes de começar o título */
+    }
+
+    .menu-hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .menu-hamburger span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background-color: var(--cor-branco);
+    }
+
+    .logo-mobile {
+        font-family: var(--fonte-titulo);
+        font-size: 1.1rem; /* Tamanho ajustado e elegante */
+        letter-spacing: 3px;
+    }
+
+    /* Esconde elementos pesados do desktop */
+    .banner-imagem, 
+    .logo-container {
+        display: none;
+    }
+
+    /* ==========================================
+       CONTEÚDO PRINCIPAL (Textos e Botão)
+       ========================================== */
+    .banner h1 {
+        font-size: 1.65rem; /* Ajustado para o título quebrar de forma harmônica */
+        line-height: 1.25;
+        margin-bottom: 15px; /* Espaço controlado até o parágrafo */
+    }
+
+    .banner p {
+        font-size: 0.9rem; /* Leitura fluida sem parecer gigante */
+        line-height: 1.6;
+        opacity: 0.9;
+        margin-bottom: 30px; /* Margem confortável para isolar o botão de ação */
+    }
+
+    .btn-oscorp {
+        display: block;
+        width: max-content;    /* Garante que o botão tenha a largura apenas do texto */
+        
+        /* MODIFIQUE ESTA LINHA: 30px em cima/baixo, e 0 nas laterais (joga para a esquerda) */
+        margin: 30px 0;        
+        
+        text-align: center;
+        padding: 14px 28px;
+    }
+
+    /* ==========================================
+       CARDS (Lista Vertical de Serviços)
+       ========================================== */
+   
+    .cards {
+        margin-top: 50px; 
+        display: flex;          
+        flex-direction: column; 
+        gap: 16px; 
+        
+        /* Modificado: Controla a área ocupada pela lista inteira */
+        width: 100%; 
+        box-sizing: border-box;
+        
+        /* Novo: Garante que os cards filhos fiquem alinhados à esquerda (borda) */
+        align-items: flex-start; 
+    }
+
+    .card {
+        display: flex; 
+        flex-direction: row; 
+        align-items: center;    
+        justify-content: flex-start;
+        
+        /* Modificado: Altere a porcentagem abaixo para controlar o comprimento (largura) */
+        width: 85%;        /* Ex: 85% faz ele ficar mais curto, deixando um espaço vago à direita */
+        max-width: 100%;        
+        box-sizing: border-box;
+        
+        padding: 20px; 
+        text-align: left;
+        
+        /* Novo: Garante que o card fique colado na margem esquerda */
+        margin-left: 0; 
+    }
+
+    /* Alinha os textos internos do card em relação ao ícone */
+    .card-info {
+        margin-left: 18px;
+        margin-top: 0;
+    }
+    
+    .card h3 {
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+
+    .card p {
+        font-size: 0.8rem;
+        margin-bottom: 0; 
+    }
+}
